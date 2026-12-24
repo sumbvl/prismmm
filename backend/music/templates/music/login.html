@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prism – Light up your world</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-[#08070f] font-['Plus_Jakarta_Sans'] text-zinc-300">
+
+    <div class="fixed -left-20 top-20 -z-10 size-96 rounded-full bg-pink-500/25 blur-3xl"></div>
+    <div class="fixed right-0 top-60 -z-10 size-96 rounded-full bg-violet-600/25 blur-3xl"></div>
+    <div class="fixed bottom-0 left-96 -z-10 size-96 rounded-full bg-cyan-400/15 blur-3xl"></div>
+
+    <nav
+        class="fixed inset-x-4 top-4 z-30 flex h-16 items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 backdrop-blur-xl">
+        <div class="flex gap-2">
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                    class="fa-solid fa-ellipsis"></i></button>
+            <a href="/"><button
+                    class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                        class="fa-solid fa-chevron-left"></i></button></a>
+            <a href="/liked/"><button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                    class="fa-solid fa-chevron-right"></i></button></a>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15"><a href="/"><i
+                    class="fa-solid fa-house"></i></a></button>
+            <div
+                class="flex w-44 items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 focus-within:border-violet-400/60 md:w-80">
+                <i class="fa-solid fa-magnifying-glass text-sm text-zinc-500"></i>
+                <input id="searchSong" type="text" placeholder="Search songs, artists..."
+                    class="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500">
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                    class="fa-solid fa-user"></i></button>
+            <a href="/login/"><button
+                class="rounded-full bg-linear-to-r from-pink-500 to-violet-500 px-5 py-2.5 text-xs font-bold tracking-widest text-white shadow-lg shadow-pink-500/20 hover:brightness-110">LOG
+                OUT</button></a>
+        </div>
+    </nav>
+    <div class="flex min-h-screen justify-center items-center">
+        <form class="flex flex-col items-center justify-center py-12 px-8 mx-auto w-fit rounded-2xl border border-white/10 bg-white/5 px-4 backdrop-blur-xl mt-23">
+        <h1 class="pb-8 text-3xl font-extrabold">Login</h1>
+        <div class="flex flex-col items-start">
+        <label for="username" id="username" class="py-4 font-semibold text-xl text-left">Enter Username</label>
+        <input type="text" class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-25 py-1"/>
+        <label for="password" id="password" class="py-4 pt-8 font-semibold text-xl">Enter Password</label>
+        <input type="password" class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-25 py-1"/>
+        </div>
+        </form>
+    </div>
+</body>
+</html>
+

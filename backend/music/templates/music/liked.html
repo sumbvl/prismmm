@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liked Songs</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-[#08070f] font-['Plus_Jakarta_Sans'] text-zinc-300">
+
+    <div class="fixed -left-20 top-20 -z-10 size-96 rounded-full bg-pink-500/25 blur-3xl"></div>
+    <div class="fixed right-0 top-60 -z-10 size-96 rounded-full bg-violet-600/25 blur-3xl"></div>
+    <div class="fixed bottom-0 left-96 -z-10 size-96 rounded-full bg-cyan-400/15 blur-3xl"></div>
+
+    <nav
+        class="fixed inset-x-4 top-4 z-30 flex h-16 items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 backdrop-blur-xl">
+        <div class="flex gap-2">
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                    class="fa-solid fa-ellipsis"></i></button>
+            <a id="backLink" href="/"><button
+                    class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                        class="fa-solid fa-chevron-left"></i></button></a>
+            <button id="fwdBtn" class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                    class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15"><a href="/"><i
+                    class="fa-solid fa-house"></i></a></button>
+            <div
+                class="flex w-44 items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 focus-within:border-violet-400/60 md:w-80">
+                <i class="fa-solid fa-magnifying-glass text-sm text-zinc-500"></i>
+                <input id="searchSong" type="text" placeholder="Search songs, artists..."
+                    class="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500">
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                    class="fa-solid fa-user"></i></button>
+            <a href="/login/"><button
+                class="rounded-full bg-linear-to-r from-pink-500 to-violet-500 px-5 py-2.5 text-xs font-bold tracking-widest text-white shadow-lg shadow-pink-500/20 hover:brightness-110">LOG
+                OUT</button></a>
+        </div>
+    </nav>
+
+    <div id="layout" data-side="closed" class="absolute inset-0 group/layout grid grid-cols-1 data-[side=open]:grid-cols-[2fr_1fr]">
+        <div id="edgeWrap" class="hidden fixed right-0 top-1/5 group-data-[side=open]/layout:hidden">
+        <button id="edgeBtn" class="py-60 px-1 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl"><i class="fa-solid fa-chevron-left text-thin text-white/50 hover:text-white/90 hover:cursor-pointer"></i></button>
+    </div>
+    <div id="likedLeft" class="mx-4 mr-4 group-data-[side=open]/layout:ml-4 group-data-[side=open]/layout:mr-2 mt-23 rounded-2xl border border-white/10 bg-white/5 group-data-[side=open]/layout:bg-white/6 backdrop-blur-xl scrollbar-thin scrollbar-track-white/15 scrollbar-thumb-white/8 group-data-[side=open]/layout:overflow-y-auto group-data-[side=open]/layout:scrollbar-none">
+   
+    <div class="p-3 rounded-t-2xl border border-white/10 bg-black/6 backdrop-blur-xl border-b-0 group-data-[side=open]/layout:contents">
+    <div class="flex items-center group-data-[side=open]/layout:py-5 group-data-[side=open]/layout:rounded-t-2xl group-data-[side=open]/layout:border group-data-[side=open]/layout:border-white/10 group-data-[side=open]/layout:bg-black/6 group-data-[side=open]/layout:p-3 group-data-[side=open]/layout:backdrop-blur-xl group-data-[side=open]/layout:border-b-0">
+        <img src="{% static 'music/assets/liked.jpg' %}" class="h-30 w-30 group-data-[side=open]/layout:h-40 group-data-[side=open]/layout:w-40 ml-5 shadow-xl">
+        <div class="pb-3 group-data-[side=open]/layout:pb-2 px-5 pt-3">
+            <p class="text-sm py-1 group-data-[side=open]/layout:pb-0 group-data-[side=open]/layout:-mb-2">Playlist</p>
+            <h1
+                class="bg-linear-to-r from-pink-300 via-violet-400 to-cyan-100 bg-clip-text text-lg font-bold tracking-tight text-transparent lg:text-7xl lg:group-data-[side=open]/layout:text-[80px]">
+                LIKED SONGS</h1>
+            <div class="flex items-center gap-2 pt-3 group-data-[side=open]/layout:pt-1">
+                <img src="{% static 'music/assets/vinyl.jpg' %}" class="rounded-full h-5 w-5">
+                <p class="text-sm">snh</p>
+                <p class="text-zinc-400">• 290 songs, 15hr 58 min</p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4 pl-8 flex gap-7 pb-3 group-data-[side=open]/layout:mx-2 group-data-[side=open]/layout:pb-0">
+        <button id="bigPlay"
+            class="bg-linear-to-r from-pink-300 via-violet-300 to-cyan-200 rounded-full w-15 h-15 hover:cursor-pointer"><i
+                class="fa-solid fa-play text-2xl flex items-center pt-1 pl-1 text-white"></i></button>
+        <button id="shuffleBtn2" class="text-violet-200 hover:text-violet-400 hover:cursor-pointer">
+            <i class="fa-solid fa-shuffle text-4xl font-light"></i>
+        </button>
+        <button id="downloadBtn" class="hover:text-violet-400 hover:cursor-pointer text-violet-200">
+            <i class="fa-regular fa-circle-down text-4xl font-semibold"></i>
+        </button>
+    </div>
+    </div>
+    <div
+        class="mx-4 group-data-[side=open]/layout:mx-2 mt-4 grid grid-cols-[32px_1fr_1fr_64px] items-center gap-[12px] px-[16px] py-[12px]">
+        <h3 class="font-bold group-data-[side=open]/layout:font-normal">#</h3>
+        <h3>Title</h3>
+        <h3 class="text-sm text-zinc-400 pl-18">Album</h3>
+        <h3 class="text-right text-sm text-zinc-400">Duration</h3>
+    </div>
+    <hr class="font-light mt-2 tb-2 mx-2">
+    <div id="song1" class="row px-4 py-1.5 mx-4 group-data-[side=open]/layout:mx-2 mt-2">
+        <div class="flex justify-between items-center px-4">
+            <div class="flex items-center gap-3">
+                <h3 class="font-bold">1.</h3>
+                <div class="group relative bg-black rounded-xl hover:cursor-pointer">
+                    <img src="{% static 'music/assets/attention.jpg' %}" class="h-13 w-13 rounded-xl group-hover:opacity-50">
+                    <i
+                        class="play absolute inset-5.5 m-auto size-4 fa-solid fa-play opacity-0 group-hover:opacity-100"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">Attention</p>
+                    <p class="text-sm text-zinc-400">Charlie Puth</p>
+                </div>
+            </div>
+            <p class="text-sm text-zinc-400 pl-10">Voicenotes</p>
+            <p class="text-xs text-gray-400">3:28</p>
+        </div>
+    </div>
+    <div id="song2" class="row px-4 py-1.5 mx-4 group-data-[side=open]/layout:mx-2 mt-2">
+        <div class="flex justify-between items-center px-4">
+            <div class="flex items-center gap-3">
+                <h3 class="font-bold">2.</h3>
+                <div class="group relative bg-black rounded-xl hover:cursor-pointer">
+                    <img src="{% static 'music/assets/blue eyes.jpg' %}" class="h-13 w-13 rounded-xl group-hover:opacity-50">
+                    <i
+                        class="play absolute inset-5.5 m-auto size-4 fa-solid fa-play opacity-0 group-hover:cursor-pointer group-hover:opacity-100"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">Blue Eyes</p>
+                    <p class="text-sm text-zinc-400">Yo Yo Honey Singh</p>
+                </div>
+            </div>
+            <p class="text-sm text-zinc-400">Blue Eyes</p>
+            <p class="text-xs text-gray-400">3:22</p>
+        </div>
+    </div>
+
+    <div id="song3" class="row px-4 py-1.5 mx-4 group-data-[side=open]/layout:mx-2 mt-2">
+        <div class="flex justify-between items-center px-4">
+            <div class="flex items-center gap-3">
+                <h3 class="font-bold">3.</h3>
+                <div class="group relative bg-black rounded-xl hover:cursor-pointer">
+                    <img src="{% static 'music/assets/kabhi.jpg' %}" class="h-13 w-13 rounded-xl group-hover:opacity-50">
+                    <i
+                        class="play absolute inset-5.5 m-auto size-4 fa-solid fa-play opacity-0 group-hover:cursor-pointer group-hover:opacity-100"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">Kabhi Na Kabhi</p>
+                    <p class="text-sm text-zinc-400">Mitraz</p>
+                </div>
+            </div>
+            <p class="text-sm text-zinc-400">Kabhi Na Kabhi</p>
+            <p class="text-xs text-gray-400">3:04</p>
+        </div>
+    </div>
+    <div id="song4" class="row px-4 py-1.5 mx-4 group-data-[side=open]/layout:mx-2 mt-2">
+        <div class="flex justify-between items-center px-4">
+            <div class="flex items-center gap-3">
+                <h3 class="font-bold">4.</h3>
+                <div class="group relative bg-black rounded-xl hover:cursor-pointer">
+                    <img src="{% static 'music/assets/a lonely night.jpg' %}" class="h-13 w-13 rounded-xl group-hover:opacity-50">
+                    <i
+                        class="play absolute inset-5.5 m-auto size-4 fa-solid fa-play opacity-0 group-hover:cursor-pointer group-hover:opacity-100"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">A Lonely Night</p>
+                    <p class="text-sm text-zinc-400">The Weeknd</p>
+                </div>
+            </div>
+            <p class="text-sm text-zinc-400">StarBoy</p>
+            <p class="text-xs text-gray-400">3:40</p>
+        </div>
+    </div>
+    <div id="song5" class="row px-4 py-1.5 mx-4 group-data-[side=open]/layout:mx-2 mt-2">
+        <div class="flex justify-between items-center px-4">
+            <div class="flex items-center gap-3">
+                <h3 class="font-bold">5.</h3>
+                <div class="group relative bg-black rounded-xl hover:cursor-pointer">
+                    <img src="{% static 'music/assets/balam pichkari.jpg' %}" class="h-13 w-13 rounded-xl group-hover:opacity-50">
+                    <i
+                        class="play absolute inset-5.5 m-auto size-4 fa-solid fa-play opacity-0 group-hover:cursor-pointer group-hover:opacity-100"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">Balam Pichkari</p>
+                    <p class="text-sm text-zinc-400">Pritam, Vishal Dadlani</p>
+                </div>
+            </div>
+            <p class="text-sm text-zinc-400">Ye Jawani Hai Deewani</p>
+            <p class="text-xs text-gray-400">4:48</p>
+        </div>
+    </div>
+    <div id="song6" class="row px-4 py-1.5 mx-4 group-data-[side=open]/layout:mx-2 mt-2">
+        <div class="flex justify-between items-center px-4">
+            <div class="flex items-center gap-3">
+                <h3 class="font-bold">6.</h3>
+                <div class="group relative bg-black rounded-xl hover:cursor-pointer">
+                    <img src="{% static 'music/assets/changiyan.jpg' %}" class="h-13 w-13 rounded-xl group-hover:opacity-50">
+                    <i
+                        class="play absolute inset-5.5 m-auto size-4 fa-solid fa-play opacity-0 group-hover:cursor-pointer group-hover:opacity-100"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">Changiyaan</p>
+                    <p class="text-sm text-zinc-400">Abdul Hannan, TEDD</p>
+                </div>
+            </div>
+            <p class="text-sm text-zinc-400">Changiyaan</p>
+            <p class="text-xs text-gray-400">2:12</p>
+        </div>
+    </div>
+    </div>
+
+    <div id="sidePlayer" class="hidden group-data-[side=open]/layout:block py-4 px-4 mr-4 ml-1 mt-23 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl overflow-y-auto scrollbar-thin scrollbar-track-white/5 scrollbar-thumb-white/8">
+        <div class="text-white/0 hover:text-white/60">
+            <div class="flex justify-between">
+            <button><i id="toggleSide" class="fa-solid fa-chevron-right pl-1 font-light hover:cursor-pointer hover:text-white/90"></i></button>
+            <button><i id="expand" class="fa-solid fa-up-right-and-down-left-from-center font-thin hover:cursor-pointer hover:text-white/90"></i></button>
+            </div>   
+        <img src="{% static 'music/assets/no song.jpg' %}" id="sideImg" class="w-full aspect-square object-cover rounded-2xl mt-2">
+        </div>
+            <h3 id="sideSong" class="pt-4 px-4 font-extrabold text-2xl text-white">No Song Playing</h3>
+            <p id="sideArtist" class="px-4 text-zinc-400 py-1">...</p>
+            <div class="my-6 mx-3 p-3 rounded-2xl border border-white/10 bg-violet-200/15 backdrop-blur-xl">
+                <div class="flex justify-between py-2">
+                <p class="font-extrabold text-sm">Credits</p>
+                <p class="font-extrabold text-white/50 text-sm hover:cursor-pointer">Show all</p>
+                </div>
+                <div class="flex justify-between pt-3 pb-2">
+                <div>
+                <p id="credits" class="font-semibold text-white/90 text-sm">Charlie Puth</p>
+                <p class="font-thin text-white/70 text-sm">Main Artist</p>
+                </div>
+                <button class="follow rounded-full border border-white px-4 bg-white/20 text-sm font-bold hover:cursor-pointer">follow</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="songView" class="group/cover" style="display:none">
+      <div id="songBg" class="min-h-screen font-['Plus_Jakarta_Sans'] text-zinc-300 transition-colors duration-500" style="background:#450a0a">
+        <div class="flex justify-between px-10 pt-23">
+          <button id="collapseTitle"><h3 class="font-extrabold text-white/90 hover:cursor-pointer hover:text-white">Liked Songs</h3></button>
+          <button id="collapseIcon"><i class="fa-solid fa-up-right-and-down-left-from-center font-thin hover:cursor-pointer hover:text-white/90"></i></button>
+        </div>
+        <main class="flex flex-col items-center pt-7 px-6">
+          <img id="songCover" src="{% static 'music/assets/no song.jpg' %}" class="transition-all duration-300 ease-out group-data-[scrolled=true]/cover:opacity-40 group-data-[scrolled=true]/cover:scale-88 sticky top-24 z-0 size-90 origin-top rounded-xl shadow-xl">
+          <div class="relative z-10 -mt-3 flex w-full max-w-6xl items-stretch justify-between gap-4">
+            <div class="flex w-1/2 flex-col justify-between rounded-2xl border border-white/10 bg-violet-200/15 backdrop-blur-xl">
+              <h1 class="p-5 font-extrabold text-2xl text-white">About the artist</h1>
+              <div>
+                <p id="songArtistName" class="px-5 text-xl font-semibold text-white/90">...</p>
+                <div class="flex items-center justify-between gap-4 pt-3 pb-4 px-5">
+                  <p id="songListeners" class="font-light text-white/90">Monthly listeners</p>
+                  <button class="follow shrink-0 rounded-full border border-white px-4 py-1 bg-white/20 font-bold hover:cursor-pointer">follow</button>
+                </div>
+              </div>
+            </div>
+            <div class="w-1/2">
+              <div class="pb-3 rounded-2xl border border-white/10 bg-violet-200/15 backdrop-blur-xl">
+                <div class="flex items-center justify-between p-5">
+                  <h1 class="text-2xl text-white font-extrabold">Credits</h1>
+                  <p class="font-extrabold text-sm text-white/50 hover:cursor-pointer hover:text-white/90">Show all</p>
+                </div>
+                <div class="flex items-center justify-between gap-4 pt-3 pb-2 px-5">
+                  <div>
+                    <p id="songCredit" class="font-semibold text-white/90">...</p>
+                    <p class="font-thin text-white/70">Main Artist</p>
+                  </div>
+                  <button class="follow shrink-0 flex items-center rounded-full border border-white px-4 my-2 text-sm bg-white/20 font-bold hover:cursor-pointer">follow</button>
+                </div>
+                <div class="flex items-center justify-between gap-4 pt-3 pb-2 px-5">
+                  <div>
+                    <p id="songCredit2" class="font-semibold text-white/90">...</p>
+                    <p id="songCredit2Role" class="font-thin text-white/70">...</p>
+                  </div>
+                  <button class="follow shrink-0 flex items-center rounded-full border border-white px-4 my-2 text-sm bg-white/20 font-bold hover:cursor-pointer">follow</button>
+                </div>
+              </div>
+              <div class="mt-4 rounded-2xl border border-white/10 bg-violet-200/15 backdrop-blur-xl">
+                <div class="flex items-center justify-between px-5 pt-5 pb-3">
+                  <h1 class="text-2xl text-white font-extrabold">Next in queue</h1>
+                  <p class="font-extrabold text-sm text-white/50 hover:cursor-pointer hover:text-white/90">Open queue</p>
+                </div>
+                <div class="flex items-center pt-3 pb-5 px-5">
+                  <img id="queueImg" src="{% static 'music/assets/no song.jpg' %}" class="w-12 h-12 shrink-0 rounded-md">
+                  <div class="px-3">
+                    <p id="queueSong" class="font-semibold text-white/90">...</p>
+                    <p id="queueArtist" class="font-thin text-white/70">...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="h-[40vh]"></div>
+        </main>
+      </div>
+    </section>
+
+    <footer
+        class="hidden fixed inset-x-4 bottom-4 z-30 grid h-20 grid-cols-3 items-center rounded-2xl border border-white/10 bg-white/5 px-5 backdrop-blur-xl"
+        id="soundBar">
+        <div class="flex items-center gap-3">
+            <div>
+                <img src="{% static 'music/assets/changiyan.jpg' %}" id="currentImg" class="h-13 w-13 rounded-xl">
+            </div>
+            <p id="currentSong" class="font-bold text-white">Song title</p>
+            <p id="currentArtist" class="text-sm text-zinc-500">Artist</p>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+            <div class="flex items-center gap-5 text-lg">
+                <button id="likeBtn" class="text-gray-400 hover:text-violet-400 hover:cursor-pointer">
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+                <button id="prevBtn" class="text-zinc-400 hover:text-white hover:cursor-pointer"><i id="prevIcon"
+                        class="fa-solid fa-backward-step"></i></button>
+                <button id="playBtn"
+                    class="size-10 rounded-full bg-linear-to-br from-pink-400 to-violet-500 text-white shadow-lg shadow-violet-500/30 hover:brightness-110 hover:cursor-pointer"><i
+                        id="playIcon" class="fa-solid fa-play"></i></button>
+                <button id="forBtn" class="text-zinc-400 hover:text-white hover:cursor-pointer"><i id="forIcon"
+                        class="fa-solid fa-forward-step"></i></button>
+                <button id="shuffleBtn" class="text-gray-400 hover:text-violet-400 hover:cursor-pointer">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+            </div>
+            <div class="progress-container flex items-center gap-3 w-full">
+                <span id="currentTime" class="text-xs text-gray-400">0:00</span>
+
+                <input type="range" id="progressBar" min="0" value="0" class="w-full accent-violet-400">
+
+                <span id="totalDuration" class="text-xs text-gray-400">0:00</span>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 text-zinc-400">
+            <button id="volumeBtn" class="text-zinc-400 hover:text-white hover:cursor-pointer"><i id="volumeIcon"
+                    class="fa-solid fa-volume-high"></i></button>
+            <input type="range" id="volumeSlider" min="0" value="1" max="1" step="0.01" class="w-24 accent-violet-400">
+        </div>
+    </footer>
+    <audio id="audioPlayer"></audio>
+</body>
+<script src="{% static 'music/js/liked.js' %}"></script>
+
+</html>
+

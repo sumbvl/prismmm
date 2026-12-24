@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prism – Light up your world</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-[#08070f] font-['Plus_Jakarta_Sans'] text-zinc-300">
+
+    <div class="fixed -left-20 top-20 -z-10 size-96 rounded-full bg-pink-500/25 blur-3xl"></div>
+    <div class="fixed right-0 top-60 -z-10 size-96 rounded-full bg-violet-600/25 blur-3xl"></div>
+    <div class="fixed bottom-0 left-96 -z-10 size-96 rounded-full bg-cyan-400/15 blur-3xl"></div>
+
+    <nav
+        class="fixed mx-4 inset-x-4 top-4 z-30 flex h-16 items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 backdrop-blur-xl">
+        <div class="flex gap-2">
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15"><i
+                    class="fa-solid fa-ellipsis"></i></button>
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15"><i
+                    class="fa-solid fa-chevron-left"></i></button>
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15"><i
+                    class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15"><a href="#"><i
+                    class="fa-solid fa-house"></i></a></button>
+            <div
+                class="flex w-44 items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 focus-within:border-violet-400/60 md:w-80">
+                <i class="fa-solid fa-magnifying-glass text-sm text-zinc-500"></i>
+                <input id="searchSong" type="text" placeholder="Search songs, artists..."
+                    class="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500">
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <a href="/login/"><button class="size-10 rounded-full bg-white/5 text-violet-300 hover:bg-white/15 hover:cursor-pointer"><i
+                    class="fa-solid fa-user"></i></button></a>
+            <button
+                class="rounded-full bg-linear-to-r from-pink-500 to-violet-500 px-5 py-2.5 text-xs font-bold tracking-widest text-white shadow-lg shadow-pink-500/20 hover:brightness-110 hover:cursor-pointer">LOG
+                OUT</button>
+        </div>
+    </nav>
+
+    <aside id="sideBar"
+        class="fixed bottom-6 left-4 top-24 w-60 overflow-y-auto rounded-2xl border border-white/10 bg-white/5 p-3 backdrop-blur-xl md:block scrollbar-thin scrollbar-track-white/15 scrollbar-thumb-white/10">
+        <div class="border-b border-white/10 pb-3">
+            <a href="#"
+                class="flex items-center gap-4 rounded-xl border border-white/10 bg-linear-to-r from-pink-500/20 to-violet-500/10 p-3 font-semibold text-white"><i
+                    class="fa-solid fa-house w-5"></i> Home</a>
+            <a href="#" class="flex items-center gap-4 rounded-xl p-3 hover:bg-white/10 hover:text-white"><i
+                    class="fa-solid fa-compass w-5"></i> Explore</a>
+            <a href="#" class="flex items-center gap-4 rounded-xl p-3 hover:bg-white/10 hover:text-white"><i
+                    class="fa-solid fa-user w-5"></i> Account</a>
+        </div>
+
+        <div class="border-b border-white/10 py-3">
+            <p class="px-3 pb-2 text-xs font-bold uppercase tracking-widest text-zinc-500">You</p>
+            <a href="/liked/"
+                class="flex items-center gap-4 rounded-xl p-3 hover:bg-white/10 hover:text-white hover:cursor-pointer"><i
+                    class="fa-solid fa-heart w-5"></i> Liked Songs</a>
+            <a href="#" class="flex items-center gap-4 rounded-xl p-3 hover:bg-white/10 hover:text-white"><i
+                    class="fa-solid fa-clock-rotate-left w-5"></i> History</a>
+        </div>
+
+        <div class="py-3">
+            <p class="px-3 pb-2 text-xs font-bold uppercase tracking-widest text-zinc-500">Playlists</p>
+            <a href="/playlist/sumbal/" class="flex items-center gap-3 rounded-xl p-2 hover:bg-white/10 hover:text-white">
+                <div class="size-10 rounded-lg bg-linear-to-br from-pink-400 to-violet-500"></div>
+                <span>Sumbal's Playlist</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 rounded-xl p-2 hover:bg-white/10 hover:text-white">
+                <div class="size-10 rounded-lg bg-linear-to-br from-violet-400 to-cyan-400"></div>
+                <span>Noor's Playlist</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 rounded-xl p-2 hover:bg-white/10 hover:text-white">
+                <div class="size-10 rounded-lg bg-linear-to-br from-cyan-300 to-pink-400"></div>
+                <span>Hashim's Playlist</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 rounded-xl p-2 hover:bg-white/10 hover:text-white">
+                <div class="size-10 rounded-lg bg-linear-to-br from-amber-200 to-pink-400"></div>
+                <span>SNH MIX</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="mt-16 px-4 pb-32 pt-8 md:ml-68">
+
+        <section class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl md:p-12">
+            <div class="grid items-center gap-10 md:grid-cols-2">
+                <div>
+                    <span
+                        class="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-widest text-cyan-200">NEW
+                        RELEASES</span>
+                    <h1
+                        class="mt-6 bg-linear-to-r from-pink-300 via-violet-300 to-cyan-200 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent lg:text-7xl">
+                        WELCOME<br>TO PRISM!</h1>
+                    <p class="mt-5 max-w-sm text-zinc-400">Your music, lit up. Jump back into what you love or find
+                        something new.</p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <button
+                            class="rounded-full bg-linear-to-r from-pink-500 to-violet-500 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-violet-500/30 hover:brightness-110 hover:cursor-pointer"
+                            id="bigPlay"><i class="fa-solid fa-play mr-2"></i>Play now</button>
+                        <button
+                            class="rounded-full border border-white/15 px-7 py-3 text-sm font-bold text-white hover:bg-white/10 hover:cursor-pointer">Explore</button>
+                    </div>
+                </div>
+
+                <div id="vinyl" data-playing="false" class="group relative mx-auto size-64 md:size-80">
+                    <div
+                        class="absolute size-full rounded-full bg-linear-to-br from-pink-400 via-violet-500 to-cyan-400 opacity-50 blur-2xl">
+                    </div>
+                    <div
+                        class="relative size-full animate-[spin_6s_linear_infinite] rounded-full border border-white/20 bg-linear-to-br from-pink-300 via-violet-400 to-cyan-300 p-10 [animation-play-state:paused] group-data-[playing=true]:[animation-play-state:running] md:p-12">
+                        <div class="absolute inset-2 rounded-full border border-black/20"></div>
+                        <div class="absolute inset-4 rounded-full border border-black/20"></div>
+                        <div class="absolute inset-6 rounded-full border border-black/20"></div>
+                        <div class="absolute inset-8 rounded-full border border-black/20"></div>
+                        <div class="absolute inset-10 rounded-full border border-black/20"></div>
+                        <img id="vinyl-art" src="{% static 'music/assets/vinyl.jpg' %}" alt="Album art"
+                            class="relative size-full rounded-full border-4 border-[#08070f] object-cover">
+                        <div class="absolute inset-0 m-auto size-3 rounded-full bg-[#08070f] md:size-4"></div>
+                    </div>
+                    <div
+                        class="absolute -right-6 top-2 h-44 w-3 origin-top transition-transform duration-700 group-data-[playing=true]:rotate-[28deg] md:h-56">
+                        <div class="absolute -left-2 -top-2 size-7 rounded-full border border-white/20 bg-[#1a1826]">
+                        </div>
+                        <div class="mx-auto h-full w-1.5 rounded-full bg-zinc-300"></div>
+                        <div class="absolute -bottom-2 -left-1 h-6 w-5 rounded-sm bg-zinc-200"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="mb-4 mt-12 text-2xl font-extrabold text-white">Pre-save upcoming releases</h2>
+        <div
+            id="songGrid"
+            class="grid grid-cols-2 gap-5 md:grid-cols-3 -mb-25"
+        >
+            <p id="noResults" class="hidden mt-3 font-bold text-white">
+                No songs found
+            </p>
+        </div>
+    </main>
+
+    <footer
+        class="hidden fixed inset-x-4 bottom-4 z-30 grid h-20 grid-cols-3 items-center rounded-2xl border border-white/10 bg-white/5 px-5 backdrop-blur-xl"
+        id="soundBar">
+        <div class="flex items-center gap-3">
+            <div>
+                <img src="{% static 'music/assets/vinyl.jpg' %}" id="currentImg" class="h-13 w-13 rounded-xl">
+            </div>
+            <p id="currentSong" class="font-bold text-white">Song title</p>
+            <p id="currentArtist" class="text-sm text-zinc-500">Artist</p>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+            <div class="flex items-center gap-5 text-lg">
+                <button id="likeBtn" class="text-gray-400 hover:text-violet-400 hover:cursor-pointer">
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+                <button id="prevBtn" class="text-zinc-400 hover:text-white hover:cursor-pointer"><i id="prevIcon"
+                        class="fa-solid fa-backward-step"></i></button>
+                <button id="playBtn"
+                    class="size-10 rounded-full bg-linear-to-br from-pink-400 to-violet-500 text-white shadow-lg shadow-violet-500/30 hover:brightness-110 hover:cursor-pointer"><i
+                        id="playIcon" class="fa-solid fa-play"></i></button>
+                <button id="forBtn" class="text-zinc-400 hover:text-white hover:cursor-pointer"><i id="forIcon"
+                        class="fa-solid fa-forward-step"></i></button>
+                <button id="shuffleBtn" class="text-gray-400 hover:text-violet-400 hover:cursor-pointer">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+            </div>
+            <div class="progress-container flex items-center gap-3 w-full">
+                <span id="currentTime" class="text-xs text-gray-400">0:00</span>
+
+                <input type="range" id="progressBar" min="0" value="0" class="w-full accent-violet-400">
+
+                <span id="totalDuration" class="text-xs text-gray-400">0:00</span>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 text-zinc-400">
+            <button id="volumeBtn" class="text-zinc-400 hover:text-white hover:cursor-pointer"><i id="volumeIcon"
+                    class="fa-solid fa-volume-high"></i></button>
+            <input type="range" id="volumeSlider" min="0" value="1" max="1" step="0.01" class="w-24 accent-violet-400">
+        </div>
+    </footer>
+    <audio id="audioPlayer"></audio>
+    <script src="{% static 'music/js/home.js' %}"></script>
+</body>
+
+</html>
+
